@@ -61,25 +61,21 @@ class RAGBase:
             question=query, context=context
         )
 
-    def llm(self, instructions, user_prompt, model="gemini-2.5-flash"):
+    def llm(self, prompt):
+        input_messages = [
+            {'role': 'developer', 'content': self.instructions},
+            {'role': 'user', 'content': prompt}
+        ]
 
-        response = self.llm_client.chat.completions.create(
-            model=model,
-            messages=[
-                {   "role": "system",
-                    "content": instructions
-                },
-                {
-                    "role": "user",
-                    "content": user_prompt
-                }
-            ]
+        response = self.llm_client.responses.create(
+            model=self.model,
+            input=input_messages
         )
 
-        return response.choices[0].message.content
+        return response.output_text
 
     def rag(self, query):
         search_results = self.search(query)
         prompt = self.build_prompt(query, search_results)
-        answer = self.llm(self.instructions, prompt, self.model)
+        answer = self.llm(prompt)
         return answer
