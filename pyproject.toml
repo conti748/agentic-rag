@@ -12,3 +12,8 @@ dependencies = [
     "requests>=2.34.2",
     "sqlitesearch>=0.0.5",
 ]
+
+[tool.uv.workspace]
+members = [
+    "homework_dlt",
+]
